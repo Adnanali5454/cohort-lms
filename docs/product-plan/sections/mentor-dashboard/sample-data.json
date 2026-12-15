@@ -1,0 +1,280 @@
+{
+  "_meta": {
+    "models": {
+      "currentUser": "The logged-in mentor viewing their dashboard.",
+      "cohorts": "Batches of learners assigned to this mentor.",
+      "learners": "Students enrolled in a cohort with their progress data.",
+      "sessions": "Live sessions scheduled for a cohort.",
+      "submissions": "Assignment submissions pending review.",
+      "announcements": "Messages posted to cohorts by the mentor.",
+      "analytics": "Aggregated metrics for cohort health monitoring."
+    },
+    "relationships": [
+      "Mentor is assigned to multiple Cohorts",
+      "Each Cohort has many Learners with individual Progress",
+      "Cohort has many LiveSessions scheduled by the Mentor",
+      "Assignments generate Submissions from Learners that Mentors review",
+      "Announcements belong to a Cohort and are created by the Mentor"
+    ]
+  },
+  "currentUser": {
+    "id": "user-mentor-001",
+    "name": "Rahul Mehta",
+    "email": "rahul.mehta@acme.example.com",
+    "role": "mentor",
+    "avatarUrl": null
+  },
+  "cohorts": [
+    {
+      "id": "cohort-001",
+      "name": "Batch 2024-Q1",
+      "courseName": "Full-Stack Web Development Bootcamp",
+      "courseId": "course-001",
+      "startDate": "2024-01-15",
+      "endDate": "2024-04-07",
+      "status": "active",
+      "learnerCount": 24,
+      "averageProgress": 68,
+      "averageAttendance": 82,
+      "pendingSubmissions": 8
+    },
+    {
+      "id": "cohort-002",
+      "name": "Batch 2024-Q1 (Evening)",
+      "courseName": "Full-Stack Web Development Bootcamp",
+      "courseId": "course-001",
+      "startDate": "2024-01-22",
+      "endDate": "2024-04-14",
+      "status": "active",
+      "learnerCount": 18,
+      "averageProgress": 55,
+      "averageAttendance": 78,
+      "pendingSubmissions": 12
+    },
+    {
+      "id": "cohort-003",
+      "name": "Batch 2023-Q4",
+      "courseName": "Full-Stack Web Development Bootcamp",
+      "courseId": "course-001",
+      "startDate": "2023-10-02",
+      "endDate": "2023-12-24",
+      "status": "completed",
+      "learnerCount": 22,
+      "averageProgress": 100,
+      "averageAttendance": 88,
+      "pendingSubmissions": 0
+    }
+  ],
+  "selectedCohort": {
+    "id": "cohort-001",
+    "name": "Batch 2024-Q1",
+    "courseName": "Full-Stack Web Development Bootcamp",
+    "startDate": "2024-01-15",
+    "endDate": "2024-04-07",
+    "status": "active"
+  },
+  "learners": [
+    {
+      "id": "user-001",
+      "name": "Priya Sharma",
+      "email": "priya.sharma@example.com",
+      "avatarUrl": null,
+      "progress": 68,
+      "attendance": 85,
+      "assignmentsCompleted": 5,
+      "assignmentsTotal": 8,
+      "lastActive": "2024-02-28T14:30:00Z",
+      "status": "on_track"
+    },
+    {
+      "id": "user-002",
+      "name": "Amit Patel",
+      "email": "amit.patel@example.com",
+      "avatarUrl": null,
+      "progress": 75,
+      "attendance": 92,
+      "assignmentsCompleted": 6,
+      "assignmentsTotal": 8,
+      "lastActive": "2024-02-28T16:45:00Z",
+      "status": "on_track"
+    },
+    {
+      "id": "user-003",
+      "name": "Sneha Reddy",
+      "email": "sneha.reddy@example.com",
+      "avatarUrl": null,
+      "progress": 82,
+      "attendance": 100,
+      "assignmentsCompleted": 7,
+      "assignmentsTotal": 8,
+      "lastActive": "2024-02-28T18:00:00Z",
+      "status": "ahead"
+    },
+    {
+      "id": "user-004",
+      "name": "Vikram Singh",
+      "email": "vikram.singh@example.com",
+      "avatarUrl": null,
+      "progress": 45,
+      "attendance": 62,
+      "assignmentsCompleted": 3,
+      "assignmentsTotal": 8,
+      "lastActive": "2024-02-25T10:00:00Z",
+      "status": "at_risk"
+    },
+    {
+      "id": "user-005",
+      "name": "Ananya Gupta",
+      "email": "ananya.gupta@example.com",
+      "avatarUrl": null,
+      "progress": 70,
+      "attendance": 77,
+      "assignmentsCompleted": 5,
+      "assignmentsTotal": 8,
+      "lastActive": "2024-02-27T12:15:00Z",
+      "status": "on_track"
+    },
+    {
+      "id": "user-006",
+      "name": "Rohan Kumar",
+      "email": "rohan.kumar@example.com",
+      "avatarUrl": null,
+      "progress": 38,
+      "attendance": 54,
+      "assignmentsCompleted": 2,
+      "assignmentsTotal": 8,
+      "lastActive": "2024-02-20T09:30:00Z",
+      "status": "at_risk"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "session-005",
+      "title": "React Hooks Live Coding Session",
+      "scheduledAt": "2024-03-01T15:00:00Z",
+      "duration": "90 min",
+      "meetingLink": "https://zoom.us/j/123456789",
+      "status": "scheduled",
+      "attendeeCount": null
+    },
+    {
+      "id": "session-006",
+      "title": "React Project Review",
+      "scheduledAt": "2024-03-08T15:00:00Z",
+      "duration": "90 min",
+      "meetingLink": null,
+      "status": "scheduled",
+      "attendeeCount": null
+    },
+    {
+      "id": "session-004",
+      "title": "React Introduction Workshop",
+      "scheduledAt": "2024-02-19T15:00:00Z",
+      "duration": "90 min",
+      "meetingLink": "https://zoom.us/j/123456789",
+      "status": "completed",
+      "attendeeCount": 20
+    },
+    {
+      "id": "session-003",
+      "title": "JavaScript Q&A Session",
+      "scheduledAt": "2024-02-12T15:00:00Z",
+      "duration": "60 min",
+      "meetingLink": "https://zoom.us/j/123456789",
+      "status": "completed",
+      "attendeeCount": 22
+    }
+  ],
+  "attendance": [
+    {
+      "sessionId": "session-004",
+      "sessionTitle": "React Introduction Workshop",
+      "records": [
+        { "learnerId": "user-001", "learnerName": "Priya Sharma", "attended": true },
+        { "learnerId": "user-002", "learnerName": "Amit Patel", "attended": true },
+        { "learnerId": "user-003", "learnerName": "Sneha Reddy", "attended": true },
+        { "learnerId": "user-004", "learnerName": "Vikram Singh", "attended": false },
+        { "learnerId": "user-005", "learnerName": "Ananya Gupta", "attended": true },
+        { "learnerId": "user-006", "learnerName": "Rohan Kumar", "attended": false }
+      ]
+    }
+  ],
+  "submissions": [
+    {
+      "id": "submission-001",
+      "assignmentId": "assignment-003",
+      "assignmentTitle": "Build a React Todo App",
+      "learnerId": "user-002",
+      "learnerName": "Amit Patel",
+      "submittedAt": "2024-02-27T22:45:00Z",
+      "submissionType": "link",
+      "submissionUrl": "https://github.com/amitpatel/react-todo",
+      "status": "pending_review",
+      "score": null,
+      "feedback": null
+    },
+    {
+      "id": "submission-002",
+      "assignmentId": "assignment-003",
+      "assignmentTitle": "Build a React Todo App",
+      "learnerId": "user-003",
+      "learnerName": "Sneha Reddy",
+      "submittedAt": "2024-02-26T18:30:00Z",
+      "submissionType": "link",
+      "submissionUrl": "https://github.com/snehareddy/todo-react",
+      "status": "pending_review",
+      "score": null,
+      "feedback": null
+    },
+    {
+      "id": "submission-003",
+      "assignmentId": "assignment-002",
+      "assignmentTitle": "JavaScript Calculator",
+      "learnerId": "user-005",
+      "learnerName": "Ananya Gupta",
+      "submittedAt": "2024-02-12T10:15:00Z",
+      "submissionType": "link",
+      "submissionUrl": "https://github.com/ananyag/js-calc",
+      "status": "graded",
+      "score": 85,
+      "feedback": "Good work! The basic operations work well. Consider adding keyboard support and handling edge cases like division by zero more gracefully."
+    }
+  ],
+  "announcements": [
+    {
+      "id": "announcement-001",
+      "cohortId": "cohort-001",
+      "title": "Schedule Change: React Hooks Session",
+      "content": "The React Hooks live session has been rescheduled from Thursday to Friday, March 1st at 3:00 PM IST. Please update your calendars. Looking forward to seeing everyone there!",
+      "createdAt": "2024-02-27T09:00:00Z"
+    },
+    {
+      "id": "announcement-002",
+      "cohortId": "cohort-001",
+      "title": "Assignment Extension",
+      "content": "Due to popular request, the React Todo App assignment deadline has been extended by 3 days. New deadline: March 5th, 11:59 PM.",
+      "createdAt": "2024-02-25T11:30:00Z"
+    }
+  ],
+  "analytics": {
+    "cohortId": "cohort-001",
+    "totalLearners": 24,
+    "averageProgress": 68,
+    "averageAttendance": 82,
+    "completionDistribution": {
+      "ahead": 4,
+      "onTrack": 14,
+      "atRisk": 6
+    },
+    "attendanceTrend": [
+      { "week": "Week 1", "percentage": 96 },
+      { "week": "Week 2", "percentage": 92 },
+      { "week": "Week 3", "percentage": 88 },
+      { "week": "Week 4", "percentage": 85 },
+      { "week": "Week 5", "percentage": 82 },
+      { "week": "Week 6", "percentage": 80 }
+    ],
+    "assignmentCompletionRate": 72,
+    "averageAssignmentScore": 84
+  }
+}

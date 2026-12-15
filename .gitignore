@@ -1,0 +1,16 @@
+node_modules/
+.next/
+out/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*service-account*.json
+public/uploads/*
+!public/uploads/.gitkeep
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts

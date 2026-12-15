@@ -1,0 +1,401 @@
+{
+  "_meta": {
+    "models": {
+      "currentUser": "The logged-in learner viewing their dashboard.",
+      "course": "The course the learner is enrolled in, containing modules, assignments, and assessments.",
+      "cohort": "The batch of learners taking the course together with scheduled sessions.",
+      "modules": "Units within the course containing ordered learning content.",
+      "progress": "Tracks the learner's completion percentage, attendance, and scores.",
+      "upcomingSession": "The next scheduled live session for the cohort.",
+      "pendingAssignments": "Assignments the learner needs to complete.",
+      "pendingAssessments": "Assessments/quizzes the learner needs to attempt.",
+      "announcements": "Messages from mentors or admins for the cohort.",
+      "certificate": "Completion credential available when course is finished."
+    },
+    "relationships": [
+      "The learner belongs to a Cohort which is taking a specific Course",
+      "Progress tracks the learner's journey through the Course within their Cohort",
+      "Modules contain Content items that the learner completes sequentially",
+      "Assignments and Assessments belong to the Course and are completed by the learner",
+      "LiveSessions belong to the Cohort and track attendance",
+      "Certificate is issued when Progress reaches 100% completion"
+    ]
+  },
+  "currentUser": {
+    "id": "user-001",
+    "name": "Priya Sharma",
+    "email": "priya.sharma@example.com",
+    "role": "learner",
+    "avatarUrl": null
+  },
+  "course": {
+    "id": "course-001",
+    "title": "Full-Stack Web Development Bootcamp",
+    "description": "A comprehensive 12-week program covering React, Node.js, databases, and deployment. Build real-world projects with mentor guidance.",
+    "duration": "12 weeks",
+    "certificateEnabled": true
+  },
+  "cohort": {
+    "id": "cohort-001",
+    "name": "Batch 2024-Q1",
+    "courseId": "course-001",
+    "startDate": "2024-01-15",
+    "endDate": "2024-04-07",
+    "status": "active",
+    "mentorName": "Rahul Mehta"
+  },
+  "progress": {
+    "completionPercentage": 68,
+    "attendancePercentage": 85,
+    "assignmentsCompleted": 5,
+    "assignmentsTotal": 8,
+    "assessmentAverage": 82,
+    "lastActivityDate": "2024-02-28"
+  },
+  "modules": [
+    {
+      "id": "module-001",
+      "title": "HTML & CSS Fundamentals",
+      "order": 1,
+      "isCompleted": true,
+      "completedContentCount": 6,
+      "totalContentCount": 6,
+      "contents": [
+        {
+          "id": "content-001",
+          "title": "Introduction to HTML",
+          "type": "video",
+          "duration": "18 min",
+          "isCompleted": true,
+          "videoUrl": "https://example.com/videos/html-intro"
+        },
+        {
+          "id": "content-002",
+          "title": "HTML Document Structure",
+          "type": "video",
+          "duration": "24 min",
+          "isCompleted": true,
+          "videoUrl": "https://example.com/videos/html-structure"
+        },
+        {
+          "id": "content-003",
+          "title": "CSS Selectors Cheatsheet",
+          "type": "pdf",
+          "isCompleted": true,
+          "pdfUrl": "https://example.com/docs/css-selectors.pdf"
+        },
+        {
+          "id": "content-004",
+          "title": "Flexbox Deep Dive",
+          "type": "video",
+          "duration": "32 min",
+          "isCompleted": true,
+          "videoUrl": "https://example.com/videos/flexbox"
+        },
+        {
+          "id": "content-005",
+          "title": "CSS Grid Layout",
+          "type": "video",
+          "duration": "28 min",
+          "isCompleted": true,
+          "videoUrl": "https://example.com/videos/css-grid"
+        },
+        {
+          "id": "content-006",
+          "title": "MDN CSS Reference",
+          "type": "link",
+          "isCompleted": true,
+          "externalUrl": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+        }
+      ]
+    },
+    {
+      "id": "module-002",
+      "title": "JavaScript Essentials",
+      "order": 2,
+      "isCompleted": true,
+      "completedContentCount": 5,
+      "totalContentCount": 5,
+      "contents": [
+        {
+          "id": "content-007",
+          "title": "Variables and Data Types",
+          "type": "video",
+          "duration": "22 min",
+          "isCompleted": true,
+          "videoUrl": "https://example.com/videos/js-variables"
+        },
+        {
+          "id": "content-008",
+          "title": "Functions and Scope",
+          "type": "video",
+          "duration": "35 min",
+          "isCompleted": true,
+          "videoUrl": "https://example.com/videos/js-functions"
+        },
+        {
+          "id": "content-009",
+          "title": "Arrays and Objects",
+          "type": "video",
+          "duration": "40 min",
+          "isCompleted": true,
+          "videoUrl": "https://example.com/videos/js-arrays"
+        },
+        {
+          "id": "content-010",
+          "title": "ES6+ Features",
+          "type": "video",
+          "duration": "45 min",
+          "isCompleted": true,
+          "videoUrl": "https://example.com/videos/es6"
+        },
+        {
+          "id": "content-011",
+          "title": "JavaScript Exercises",
+          "type": "pdf",
+          "isCompleted": true,
+          "pdfUrl": "https://example.com/docs/js-exercises.pdf"
+        }
+      ]
+    },
+    {
+      "id": "module-003",
+      "title": "React Fundamentals",
+      "order": 3,
+      "isCompleted": false,
+      "completedContentCount": 3,
+      "totalContentCount": 6,
+      "contents": [
+        {
+          "id": "content-012",
+          "title": "Introduction to React",
+          "type": "video",
+          "duration": "28 min",
+          "isCompleted": true,
+          "videoUrl": "https://example.com/videos/react-intro"
+        },
+        {
+          "id": "content-013",
+          "title": "Components and Props",
+          "type": "video",
+          "duration": "35 min",
+          "isCompleted": true,
+          "videoUrl": "https://example.com/videos/react-components"
+        },
+        {
+          "id": "content-014",
+          "title": "State and Lifecycle",
+          "type": "video",
+          "duration": "42 min",
+          "isCompleted": true,
+          "videoUrl": "https://example.com/videos/react-state"
+        },
+        {
+          "id": "content-015",
+          "title": "Hooks Deep Dive",
+          "type": "video",
+          "duration": "55 min",
+          "isCompleted": false,
+          "isLocked": false,
+          "videoUrl": "https://example.com/videos/react-hooks"
+        },
+        {
+          "id": "content-016",
+          "title": "React Router",
+          "type": "video",
+          "duration": "30 min",
+          "isCompleted": false,
+          "isLocked": true,
+          "videoUrl": "https://example.com/videos/react-router"
+        },
+        {
+          "id": "content-017",
+          "title": "React Documentation",
+          "type": "link",
+          "isCompleted": false,
+          "isLocked": true,
+          "externalUrl": "https://react.dev"
+        }
+      ]
+    },
+    {
+      "id": "module-004",
+      "title": "Node.js and Express",
+      "order": 4,
+      "isCompleted": false,
+      "completedContentCount": 0,
+      "totalContentCount": 5,
+      "contents": [
+        {
+          "id": "content-018",
+          "title": "Node.js Fundamentals",
+          "type": "video",
+          "duration": "38 min",
+          "isCompleted": false,
+          "isLocked": true,
+          "videoUrl": "https://example.com/videos/node-intro"
+        },
+        {
+          "id": "content-019",
+          "title": "Building REST APIs",
+          "type": "video",
+          "duration": "50 min",
+          "isCompleted": false,
+          "isLocked": true,
+          "videoUrl": "https://example.com/videos/rest-apis"
+        },
+        {
+          "id": "content-020",
+          "title": "Authentication & Security",
+          "type": "video",
+          "duration": "45 min",
+          "isCompleted": false,
+          "isLocked": true,
+          "videoUrl": "https://example.com/videos/auth"
+        },
+        {
+          "id": "content-021",
+          "title": "Database Integration",
+          "type": "video",
+          "duration": "40 min",
+          "isCompleted": false,
+          "isLocked": true,
+          "videoUrl": "https://example.com/videos/database"
+        },
+        {
+          "id": "content-022",
+          "title": "Express.js Guide",
+          "type": "pdf",
+          "isCompleted": false,
+          "isLocked": true,
+          "pdfUrl": "https://example.com/docs/express-guide.pdf"
+        }
+      ]
+    }
+  ],
+  "upcomingSession": {
+    "id": "session-005",
+    "title": "React Hooks Live Coding Session",
+    "scheduledAt": "2024-03-01T15:00:00Z",
+    "duration": "90 min",
+    "meetingLink": "https://zoom.us/j/123456789",
+    "mentorName": "Rahul Mehta"
+  },
+  "pastSessions": [
+    {
+      "id": "session-001",
+      "title": "Course Kickoff & Orientation",
+      "scheduledAt": "2024-01-15T10:00:00Z",
+      "attended": true
+    },
+    {
+      "id": "session-002",
+      "title": "HTML/CSS Project Review",
+      "scheduledAt": "2024-01-29T15:00:00Z",
+      "attended": true
+    },
+    {
+      "id": "session-003",
+      "title": "JavaScript Q&A Session",
+      "scheduledAt": "2024-02-12T15:00:00Z",
+      "attended": true
+    },
+    {
+      "id": "session-004",
+      "title": "React Introduction Workshop",
+      "scheduledAt": "2024-02-19T15:00:00Z",
+      "attended": false
+    }
+  ],
+  "pendingAssignments": [
+    {
+      "id": "assignment-003",
+      "title": "Build a React Todo App",
+      "description": "Create a fully functional todo application using React hooks. Must include add, delete, and mark complete functionality. Style with CSS modules or Tailwind.",
+      "dueDate": "2024-03-05T23:59:00Z",
+      "submissionType": "link",
+      "maxScore": 100,
+      "status": "pending"
+    },
+    {
+      "id": "assignment-004",
+      "title": "React Component Library",
+      "description": "Build a reusable component library with at least 5 components (Button, Card, Input, Modal, Alert). Document props for each component.",
+      "dueDate": "2024-03-15T23:59:00Z",
+      "submissionType": "link",
+      "maxScore": 100,
+      "status": "not_started"
+    }
+  ],
+  "completedAssignments": [
+    {
+      "id": "assignment-001",
+      "title": "Personal Portfolio Website",
+      "dueDate": "2024-01-28T23:59:00Z",
+      "submissionType": "link",
+      "maxScore": 100,
+      "status": "graded",
+      "score": 88,
+      "feedback": "Great design and responsive layout! Consider adding more accessibility features like proper alt text and ARIA labels."
+    },
+    {
+      "id": "assignment-002",
+      "title": "JavaScript Calculator",
+      "dueDate": "2024-02-11T23:59:00Z",
+      "submissionType": "link",
+      "maxScore": 100,
+      "status": "graded",
+      "score": 92,
+      "feedback": "Excellent work! Clean code structure and edge case handling. The keyboard support was a nice touch."
+    }
+  ],
+  "pendingAssessments": [
+    {
+      "id": "assessment-002",
+      "title": "React Fundamentals Quiz",
+      "description": "Test your understanding of React components, props, state, and hooks.",
+      "duration": "30 min",
+      "questionCount": 20,
+      "status": "not_started"
+    }
+  ],
+  "completedAssessments": [
+    {
+      "id": "assessment-001",
+      "title": "JavaScript Fundamentals Quiz",
+      "duration": "25 min",
+      "questionCount": 25,
+      "status": "completed",
+      "score": 82,
+      "maxScore": 100,
+      "completedAt": "2024-02-10T14:30:00Z"
+    }
+  ],
+  "announcements": [
+    {
+      "id": "announcement-001",
+      "title": "Schedule Change: React Hooks Session",
+      "content": "The React Hooks live session has been rescheduled from Thursday to Friday, March 1st at 3:00 PM IST. Please update your calendars. Looking forward to seeing everyone there!",
+      "authorName": "Rahul Mehta",
+      "createdAt": "2024-02-27T09:00:00Z",
+      "isRead": false
+    },
+    {
+      "id": "announcement-002",
+      "title": "Assignment Extension",
+      "content": "Due to popular request, the React Todo App assignment deadline has been extended by 3 days. New deadline: March 5th, 11:59 PM.",
+      "authorName": "Rahul Mehta",
+      "createdAt": "2024-02-25T11:30:00Z",
+      "isRead": true
+    },
+    {
+      "id": "announcement-003",
+      "title": "Welcome to the Bootcamp!",
+      "content": "Congratulations on joining the Full-Stack Web Development Bootcamp! Over the next 12 weeks, you'll learn everything you need to become a confident full-stack developer. Let's build something amazing together.",
+      "authorName": "Rahul Mehta",
+      "createdAt": "2024-01-15T08:00:00Z",
+      "isRead": true
+    }
+  ],
+  "certificate": null
+}

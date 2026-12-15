@@ -1,0 +1,331 @@
+{
+  "_meta": {
+    "models": {
+      "currentUser": "The logged-in admin managing the organization.",
+      "users": "All users in the organization (learners, mentors, admins).",
+      "courses": "Learning programs offered by the organization.",
+      "cohorts": "Batches of learners with assigned courses and mentors.",
+      "feedback": "Ratings and comments from learners about sessions and courses.",
+      "placements": "Job placement records for learners who completed training.",
+      "reports": "Aggregated metrics and analytics for the organization."
+    },
+    "relationships": [
+      "Organization has many Users with different roles",
+      "Courses can have multiple Cohorts running simultaneously",
+      "Cohorts link Courses to Users (learners and mentors)",
+      "Feedback belongs to Users and relates to Courses or Sessions",
+      "Placements track career outcomes for Users who completed Courses"
+    ]
+  },
+  "currentUser": {
+    "id": "user-admin-001",
+    "name": "Kavitha Rao",
+    "email": "kavitha.rao@acme.example.com",
+    "role": "admin",
+    "avatarUrl": null
+  },
+  "users": [
+    {
+      "id": "user-admin-001",
+      "name": "Kavitha Rao",
+      "email": "kavitha.rao@acme.example.com",
+      "role": "admin",
+      "status": "active",
+      "createdAt": "2023-06-15T10:00:00Z",
+      "lastLogin": "2024-02-28T09:15:00Z"
+    },
+    {
+      "id": "user-mentor-001",
+      "name": "Rahul Mehta",
+      "email": "rahul.mehta@acme.example.com",
+      "role": "mentor",
+      "status": "active",
+      "createdAt": "2023-07-01T10:00:00Z",
+      "lastLogin": "2024-02-28T14:30:00Z"
+    },
+    {
+      "id": "user-mentor-002",
+      "name": "Deepa Krishnan",
+      "email": "deepa.krishnan@acme.example.com",
+      "role": "mentor",
+      "status": "active",
+      "createdAt": "2023-08-15T10:00:00Z",
+      "lastLogin": "2024-02-27T16:45:00Z"
+    },
+    {
+      "id": "user-001",
+      "name": "Priya Sharma",
+      "email": "priya.sharma@example.com",
+      "role": "learner",
+      "status": "active",
+      "createdAt": "2024-01-10T10:00:00Z",
+      "lastLogin": "2024-02-28T14:30:00Z"
+    },
+    {
+      "id": "user-002",
+      "name": "Amit Patel",
+      "email": "amit.patel@example.com",
+      "role": "learner",
+      "status": "active",
+      "createdAt": "2024-01-10T11:00:00Z",
+      "lastLogin": "2024-02-28T16:45:00Z"
+    },
+    {
+      "id": "user-003",
+      "name": "Sneha Reddy",
+      "email": "sneha.reddy@example.com",
+      "role": "learner",
+      "status": "active",
+      "createdAt": "2024-01-10T12:00:00Z",
+      "lastLogin": "2024-02-28T18:00:00Z"
+    },
+    {
+      "id": "user-004",
+      "name": "Vikram Singh",
+      "email": "vikram.singh@example.com",
+      "role": "learner",
+      "status": "inactive",
+      "createdAt": "2024-01-10T13:00:00Z",
+      "lastLogin": "2024-02-25T10:00:00Z"
+    },
+    {
+      "id": "user-007",
+      "name": "Meera Joshi",
+      "email": "meera.joshi@example.com",
+      "role": "learner",
+      "status": "active",
+      "createdAt": "2023-10-01T10:00:00Z",
+      "lastLogin": "2024-01-15T09:00:00Z"
+    }
+  ],
+  "courses": [
+    {
+      "id": "course-001",
+      "title": "Full-Stack Web Development Bootcamp",
+      "description": "A comprehensive 12-week program covering React, Node.js, databases, and deployment. Build real-world projects with mentor guidance.",
+      "duration": "12 weeks",
+      "type": "live",
+      "moduleCount": 8,
+      "assignmentCount": 12,
+      "assessmentCount": 4,
+      "certificateEnabled": true,
+      "status": "active",
+      "activeCohorts": 2,
+      "totalLearners": 42,
+      "createdAt": "2023-06-20T10:00:00Z"
+    },
+    {
+      "id": "course-002",
+      "title": "Data Science Fundamentals",
+      "description": "Learn Python, statistics, machine learning, and data visualization. Hands-on projects with real datasets.",
+      "duration": "10 weeks",
+      "type": "hybrid",
+      "moduleCount": 6,
+      "assignmentCount": 8,
+      "assessmentCount": 3,
+      "certificateEnabled": true,
+      "status": "active",
+      "activeCohorts": 1,
+      "totalLearners": 28,
+      "createdAt": "2023-09-01T10:00:00Z"
+    },
+    {
+      "id": "course-003",
+      "title": "UI/UX Design Masterclass",
+      "description": "Master Figma, design systems, user research, and prototyping. Create a portfolio of professional design projects.",
+      "duration": "8 weeks",
+      "type": "live",
+      "moduleCount": 5,
+      "assignmentCount": 6,
+      "assessmentCount": 2,
+      "certificateEnabled": true,
+      "status": "draft",
+      "activeCohorts": 0,
+      "totalLearners": 0,
+      "createdAt": "2024-02-01T10:00:00Z"
+    }
+  ],
+  "cohorts": [
+    {
+      "id": "cohort-001",
+      "name": "Batch 2024-Q1",
+      "courseId": "course-001",
+      "courseName": "Full-Stack Web Development Bootcamp",
+      "mentorId": "user-mentor-001",
+      "mentorName": "Rahul Mehta",
+      "startDate": "2024-01-15",
+      "endDate": "2024-04-07",
+      "status": "active",
+      "learnerCount": 24,
+      "maxLearners": 30,
+      "averageProgress": 68,
+      "averageAttendance": 82
+    },
+    {
+      "id": "cohort-002",
+      "name": "Batch 2024-Q1 (Evening)",
+      "courseId": "course-001",
+      "courseName": "Full-Stack Web Development Bootcamp",
+      "mentorId": "user-mentor-001",
+      "mentorName": "Rahul Mehta",
+      "startDate": "2024-01-22",
+      "endDate": "2024-04-14",
+      "status": "active",
+      "learnerCount": 18,
+      "maxLearners": 25,
+      "averageProgress": 55,
+      "averageAttendance": 78
+    },
+    {
+      "id": "cohort-003",
+      "name": "Batch 2023-Q4",
+      "courseId": "course-001",
+      "courseName": "Full-Stack Web Development Bootcamp",
+      "mentorId": "user-mentor-001",
+      "mentorName": "Rahul Mehta",
+      "startDate": "2023-10-02",
+      "endDate": "2023-12-24",
+      "status": "completed",
+      "learnerCount": 22,
+      "maxLearners": 25,
+      "averageProgress": 100,
+      "averageAttendance": 88
+    },
+    {
+      "id": "cohort-004",
+      "name": "Data Science Batch 2024-Q1",
+      "courseId": "course-002",
+      "courseName": "Data Science Fundamentals",
+      "mentorId": "user-mentor-002",
+      "mentorName": "Deepa Krishnan",
+      "startDate": "2024-02-01",
+      "endDate": "2024-04-10",
+      "status": "active",
+      "learnerCount": 28,
+      "maxLearners": 30,
+      "averageProgress": 35,
+      "averageAttendance": 85
+    }
+  ],
+  "feedback": [
+    {
+      "id": "feedback-001",
+      "userId": "user-001",
+      "userName": "Priya Sharma",
+      "type": "course",
+      "courseId": "course-001",
+      "courseName": "Full-Stack Web Development Bootcamp",
+      "rating": 5,
+      "npsScore": 9,
+      "comment": "Excellent course! The hands-on projects really helped solidify my understanding. Rahul is an amazing mentor who explains complex concepts clearly.",
+      "createdAt": "2024-02-20T14:30:00Z"
+    },
+    {
+      "id": "feedback-002",
+      "userId": "user-002",
+      "userName": "Amit Patel",
+      "type": "session",
+      "sessionId": "session-004",
+      "sessionTitle": "React Introduction Workshop",
+      "rating": 4,
+      "npsScore": 8,
+      "comment": "Great session overall. Would have liked more time for Q&A at the end.",
+      "createdAt": "2024-02-19T17:00:00Z"
+    },
+    {
+      "id": "feedback-003",
+      "userId": "user-007",
+      "userName": "Meera Joshi",
+      "type": "course",
+      "courseId": "course-001",
+      "courseName": "Full-Stack Web Development Bootcamp",
+      "rating": 5,
+      "npsScore": 10,
+      "comment": "This bootcamp changed my career. I went from knowing nothing about web development to landing a job as a frontend developer. Forever grateful!",
+      "createdAt": "2024-01-10T10:00:00Z"
+    },
+    {
+      "id": "feedback-004",
+      "userId": "user-004",
+      "userName": "Vikram Singh",
+      "type": "course",
+      "courseId": "course-001",
+      "courseName": "Full-Stack Web Development Bootcamp",
+      "rating": 3,
+      "npsScore": 6,
+      "comment": "Good content but the pace was too fast for me. Struggled to keep up with the live sessions while working full-time.",
+      "createdAt": "2024-02-15T11:30:00Z"
+    }
+  ],
+  "placements": [
+    {
+      "id": "placement-001",
+      "userId": "user-007",
+      "userName": "Meera Joshi",
+      "courseId": "course-001",
+      "courseName": "Full-Stack Web Development Bootcamp",
+      "cohortName": "Batch 2023-Q4",
+      "company": "TechCorp Solutions",
+      "role": "Frontend Developer",
+      "ctc": 800000,
+      "placementDate": "2024-01-20",
+      "mentorNotes": "Excellent portfolio and interview skills. Strong in React and CSS."
+    },
+    {
+      "id": "placement-002",
+      "userId": "user-008",
+      "userName": "Arun Verma",
+      "courseId": "course-001",
+      "courseName": "Full-Stack Web Development Bootcamp",
+      "cohortName": "Batch 2023-Q4",
+      "company": "StartupXYZ",
+      "role": "Full-Stack Developer",
+      "ctc": 1000000,
+      "placementDate": "2024-01-25",
+      "mentorNotes": "Outstanding problem-solving abilities. Built impressive capstone project."
+    },
+    {
+      "id": "placement-003",
+      "userId": "user-009",
+      "userName": "Nisha Kapoor",
+      "courseId": "course-001",
+      "courseName": "Full-Stack Web Development Bootcamp",
+      "cohortName": "Batch 2023-Q4",
+      "company": "DigitalFirst Agency",
+      "role": "Junior Developer",
+      "ctc": 600000,
+      "placementDate": "2024-02-05",
+      "mentorNotes": null
+    }
+  ],
+  "reports": {
+    "overview": {
+      "totalUsers": 52,
+      "totalLearners": 48,
+      "totalMentors": 2,
+      "totalAdmins": 2,
+      "activeCourses": 2,
+      "activeCohorts": 3,
+      "completedCohorts": 1,
+      "totalPlacements": 15
+    },
+    "completionMetrics": {
+      "averageCompletionRate": 78,
+      "averageAttendance": 82,
+      "averageNps": 8.2,
+      "averageCsat": 4.3
+    },
+    "monthlyEnrollments": [
+      { "month": "Sep 2023", "count": 22 },
+      { "month": "Oct 2023", "count": 0 },
+      { "month": "Nov 2023", "count": 0 },
+      { "month": "Dec 2023", "count": 0 },
+      { "month": "Jan 2024", "count": 42 },
+      { "month": "Feb 2024", "count": 28 }
+    ],
+    "placementsByMonth": [
+      { "month": "Jan 2024", "count": 12 },
+      { "month": "Feb 2024", "count": 3 }
+    ]
+  }
+}

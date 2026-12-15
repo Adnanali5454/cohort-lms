@@ -1,0 +1,150 @@
+{
+  "_meta": {
+    "models": {
+      "organization": "The tenant/company using the platform with branding and configuration.",
+      "branding": "Visual identity settings including logo, colors, and domain.",
+      "certificateTemplate": "Configuration for auto-generated completion certificates.",
+      "integrations": "External service connections like Zoom and Google Meet.",
+      "featureFlags": "Toggle switches for optional features per organization.",
+      "billing": "Subscription plan and billing information."
+    },
+    "relationships": [
+      "Organization contains Branding settings that apply to all pages",
+      "Certificate Template belongs to Organization and uses Branding colors",
+      "Integrations connect Organization to external services for live sessions",
+      "Feature Flags control which modules are available in the Organization"
+    ]
+  },
+  "organization": {
+    "id": "org-001",
+    "name": "Acme Academy",
+    "slug": "acme-academy",
+    "createdAt": "2023-06-01T10:00:00Z"
+  },
+  "branding": {
+    "logoUrl": null,
+    "logoAlt": "Acme Academy",
+    "primaryColor": "#18181b",
+    "secondaryColor": "#71717a",
+    "customDomain": null,
+    "faviconUrl": null
+  },
+  "certificateTemplate": {
+    "enabled": true,
+    "title": "Certificate of Completion",
+    "subtitle": "This is to certify that",
+    "bodyTemplate": "{learnerName} has successfully completed the {courseName} program at {organizationName}.",
+    "signatureName": "Kavitha Rao",
+    "signatureTitle": "Director of Learning",
+    "showCompletionDate": true,
+    "showCertificateId": true,
+    "backgroundColor": "#ffffff",
+    "textColor": "#18181b",
+    "accentColor": "#18181b",
+    "borderStyle": "classic"
+  },
+  "integrations": [
+    {
+      "id": "integration-zoom",
+      "name": "Zoom",
+      "type": "video_conferencing",
+      "description": "Connect Zoom to automatically create meeting links for live sessions.",
+      "iconUrl": "/icons/zoom.svg",
+      "status": "connected",
+      "connectedAt": "2023-07-15T14:30:00Z",
+      "connectedBy": "Kavitha Rao",
+      "config": {
+        "accountEmail": "kavitha.rao@acme.example.com"
+      }
+    },
+    {
+      "id": "integration-google-meet",
+      "name": "Google Meet",
+      "type": "video_conferencing",
+      "description": "Connect Google Meet to create meeting links from your Google Workspace.",
+      "iconUrl": "/icons/google-meet.svg",
+      "status": "disconnected",
+      "connectedAt": null,
+      "connectedBy": null,
+      "config": null
+    },
+    {
+      "id": "integration-google-drive",
+      "name": "Google Drive",
+      "type": "storage",
+      "description": "Store certificates and course materials in Google Drive.",
+      "iconUrl": "/icons/google-drive.svg",
+      "status": "disconnected",
+      "connectedAt": null,
+      "connectedBy": null,
+      "config": null
+    },
+    {
+      "id": "integration-slack",
+      "name": "Slack",
+      "type": "communication",
+      "description": "Send notifications and announcements to Slack channels.",
+      "iconUrl": "/icons/slack.svg",
+      "status": "disconnected",
+      "connectedAt": null,
+      "connectedBy": null,
+      "config": null
+    }
+  ],
+  "featureFlags": [
+    {
+      "id": "feature-placements",
+      "name": "Placement Tracking",
+      "description": "Track job placements for learners who complete courses. Records company, role, and compensation.",
+      "enabled": true,
+      "category": "modules"
+    },
+    {
+      "id": "feature-ai-assistant",
+      "name": "AI Assistant",
+      "description": "Enable AI-powered chatbot for learner support and course queries.",
+      "enabled": true,
+      "category": "modules"
+    },
+    {
+      "id": "feature-certificates",
+      "name": "Certificates",
+      "description": "Auto-generate certificates when learners complete courses.",
+      "enabled": true,
+      "category": "modules"
+    },
+    {
+      "id": "feature-assessments",
+      "name": "Assessments & Quizzes",
+      "description": "Enable timed quizzes and auto-graded assessments in courses.",
+      "enabled": true,
+      "category": "modules"
+    },
+    {
+      "id": "feature-nps-surveys",
+      "name": "NPS Surveys",
+      "description": "Collect Net Promoter Score feedback from learners after course completion.",
+      "enabled": true,
+      "category": "feedback"
+    },
+    {
+      "id": "feature-session-feedback",
+      "name": "Session Feedback",
+      "description": "Prompt learners to rate each live session after attendance.",
+      "enabled": false,
+      "category": "feedback"
+    }
+  ],
+  "billing": {
+    "plan": "Professional",
+    "status": "active",
+    "learnerLimit": 100,
+    "currentLearners": 48,
+    "mentorLimit": 5,
+    "currentMentors": 2,
+    "billingCycle": "monthly",
+    "nextBillingDate": "2024-03-01",
+    "monthlyPrice": 299,
+    "currency": "USD"
+  }
+}

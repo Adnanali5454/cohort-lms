@@ -1,0 +1,116 @@
+{
+  "_meta": {
+    "models": {
+      "currentUser": "The user interacting with the AI assistant.",
+      "conversations": "Previous chat sessions with the AI assistant.",
+      "messages": "Individual messages within a conversation (user or assistant).",
+      "suggestedQuestions": "Pre-defined questions to help users get started.",
+      "context": "Information about the user's course and progress for context-aware responses."
+    },
+    "relationships": [
+      "Conversations belong to a User and contain many Messages",
+      "Messages alternate between user and assistant within a Conversation",
+      "Context provides course and progress data to make responses relevant"
+    ]
+  },
+  "currentUser": {
+    "id": "user-001",
+    "name": "Priya Sharma",
+    "email": "priya.sharma@example.com",
+    "role": "learner"
+  },
+  "context": {
+    "courseName": "Full-Stack Web Development Bootcamp",
+    "cohortName": "Batch 2024-Q1",
+    "currentModule": "React Fundamentals",
+    "progress": 68,
+    "pendingAssignments": 2,
+    "upcomingSession": "React Hooks Live Coding Session"
+  },
+  "conversations": [
+    {
+      "id": "conv-001",
+      "title": "React Hooks Question",
+      "preview": "Can you explain the difference between useState and useEffect?",
+      "createdAt": "2024-02-28T14:30:00Z",
+      "messageCount": 4
+    },
+    {
+      "id": "conv-002",
+      "title": "Assignment Help",
+      "preview": "I'm stuck on the Todo App assignment. How should I structure the state?",
+      "createdAt": "2024-02-27T10:15:00Z",
+      "messageCount": 6
+    },
+    {
+      "id": "conv-003",
+      "title": "Session Schedule",
+      "preview": "When is the next live session?",
+      "createdAt": "2024-02-25T09:00:00Z",
+      "messageCount": 2
+    }
+  ],
+  "activeConversation": {
+    "id": "conv-001",
+    "title": "React Hooks Question",
+    "createdAt": "2024-02-28T14:30:00Z"
+  },
+  "messages": [
+    {
+      "id": "msg-001",
+      "conversationId": "conv-001",
+      "role": "user",
+      "content": "Can you explain the difference between useState and useEffect?",
+      "createdAt": "2024-02-28T14:30:00Z"
+    },
+    {
+      "id": "msg-002",
+      "conversationId": "conv-001",
+      "role": "assistant",
+      "content": "Great question! Both are fundamental React hooks, but they serve different purposes:\n\n**useState** is for managing state within a component:\n- Creates a state variable and a function to update it\n- When state changes, the component re-renders\n- Example: `const [count, setCount] = useState(0)`\n\n**useEffect** is for handling side effects:\n- Runs after the component renders\n- Used for data fetching, subscriptions, DOM manipulation\n- Has a dependency array to control when it runs\n- Example: `useEffect(() => { fetchData() }, [userId])`\n\nThink of useState as \"what data does my component need?\" and useEffect as \"what should happen when something changes?\"\n\nWould you like me to show you a practical example combining both?",
+      "createdAt": "2024-02-28T14:30:15Z"
+    },
+    {
+      "id": "msg-003",
+      "conversationId": "conv-001",
+      "role": "user",
+      "content": "Yes please! Show me an example with data fetching.",
+      "createdAt": "2024-02-28T14:32:00Z"
+    },
+    {
+      "id": "msg-004",
+      "conversationId": "conv-001",
+      "role": "assistant",
+      "content": "Here's a practical example that fetches user data:\n\n```jsx\nimport { useState, useEffect } from 'react';\n\nfunction UserProfile({ userId }) {\n  // useState for storing the user data\n  const [user, setUser] = useState(null);\n  const [loading, setLoading] = useState(true);\n  const [error, setError] = useState(null);\n\n  // useEffect for fetching when userId changes\n  useEffect(() => {\n    setLoading(true);\n    setError(null);\n    \n    fetch(`/api/users/${userId}`)\n      .then(res => res.json())\n      .then(data => {\n        setUser(data);\n        setLoading(false);\n      })\n      .catch(err => {\n        setError(err.message);\n        setLoading(false);\n      });\n  }, [userId]); // Re-run when userId changes\n\n  if (loading) return <p>Loading...</p>;\n  if (error) return <p>Error: {error}</p>;\n  return <h1>Hello, {user.name}!</h1>;\n}\n```\n\nKey points:\n1. **Three state variables**: user data, loading status, error status\n2. **useEffect dependency**: `[userId]` means it re-fetches when userId changes\n3. **Cleanup**: For subscriptions, you'd return a cleanup function\n\nThis pattern is covered in Module 3, Lesson 4 of your course. Would you like me to explain the cleanup function or any other aspect?",
+      "createdAt": "2024-02-28T14:32:30Z"
+    }
+  ],
+  "suggestedQuestions": [
+    {
+      "id": "sq-001",
+      "text": "What's due this week?",
+      "category": "progress"
+    },
+    {
+      "id": "sq-002",
+      "text": "Explain React hooks",
+      "category": "content"
+    },
+    {
+      "id": "sq-003",
+      "text": "When is my next live session?",
+      "category": "schedule"
+    },
+    {
+      "id": "sq-004",
+      "text": "Help me with the current assignment",
+      "category": "assignments"
+    },
+    {
+      "id": "sq-005",
+      "text": "How do I download my certificate?",
+      "category": "general"
+    }
+  ],
+  "isTyping": false
+}

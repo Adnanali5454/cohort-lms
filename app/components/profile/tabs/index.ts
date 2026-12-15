@@ -1,0 +1,9 @@
+export { default as ProfileDetailsTab } from './ProfileDetailsTab';
+export { default as SettingsTab } from './SettingsTab';
+export { default as SecurityTab } from './SecurityTab';
+export { default as LearnerLearningTab } from './LearnerLearningTab';
+export { default as MentorProfessionalTab } from './MentorProfessionalTab';
+export { default as MentorAvailabilityTab } from './MentorAvailabilityTab';
+export { default as AdminAccessTab } from './AdminAccessTab';
+export { default as SuperAdminPlatformTab } from './SuperAdminPlatformTab';
+export { default as SuperAdminAuditTab } from './SuperAdminAuditTab';

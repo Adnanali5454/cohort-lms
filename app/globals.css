@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-heading: var(--font-inter), system-ui, sans-serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-mono), monospace;
+}
+
+body {
+  font-family: var(--font-body);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
+
+code, pre {
+  font-family: var(--font-mono);
+}
+
+/* Dark mode: ensure all text is visible */
+.dark {
+  color-scheme: dark;
+}
+
+.dark body {
+  color: #e7e5e4; /* stone-200 */
+  background-color: #0c0a09; /* stone-950 */
+}
+
+.dark input,
+.dark textarea,
+.dark select,
+.dark option {
+  color: #fafaf9; /* stone-50 */
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #78716c; /* stone-500 */
+}
+
+/* Ensure table text is visible in dark mode */
+.dark table {
+  color: #d6d3d1; /* stone-300 */
+}
+
+.dark th {
+  color: #a8a29e; /* stone-400 */
+}
