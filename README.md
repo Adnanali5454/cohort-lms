@@ -39,6 +39,7 @@
 - [Testing](#testing)
 - [Project layout](#project-layout)
 - [Documentation](#documentation)
+- [Known limits](#known-limits)
 - [Roadmap](#roadmap)
 - [Contributing](#contributing)
 - [License and credit](#license-and-credit)
@@ -253,6 +254,16 @@ cohort-lms/
 | [docs/GAMIFICATION_IMPLEMENTATION.md](docs/GAMIFICATION_IMPLEMENTATION.md) | Leaderboard, streaks and engagement mechanics |
 | [docs/SWAGGER_API_DOCS.md](docs/SWAGGER_API_DOCS.md) | Documenting new endpoints |
 | [docs/product-plan/](docs/product-plan) | The original product plan: data model, design system and section specs |
+
+## Known limits
+
+Being upfront saves you time:
+
+- **Needs Node.js 20+ and PostgreSQL 15+.**
+- **Not built yet:** SCORM and xAPI import, native video hosting with progress tracking, a learner mobile app, and a second payment provider (Stripe).
+- **Live sessions need your own accounts** with Google Meet, Zoom or Zoho.
+
+Found a gap? [Open an issue](https://github.com/Adnanali5454/cohort-lms/issues).
 
 ## Roadmap
 
