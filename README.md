@@ -23,8 +23,59 @@
 
 ---
 
+## See it in action
+
+<p align="center">
+  <img src="docs/assets/hero.png" alt="Cohort LMS hero" width="100%">
+</p>
+
+### Demo video
+
+<p align="center">
+  <a href="docs/assets/demo.mp4"><img src="docs/assets/demo.gif" alt="Cohort LMS demo: admin, mentor and learner views: dashboards, cohorts, courses, sessions and assignments" width="88%"></a>
+  <br><sub>Screen recording (66 s). Click for the full-quality MP4. Signs in as an admin, a mentor and a learner in turn to show the role-specific dashboards, cohorts, courses, live sessions and assignments.</sub>
+</p>
+
+### Animated walkthrough
+
+<p align="center">
+  <a href="docs/assets/walkthrough.mp4"><img src="docs/assets/walkthrough.gif" alt="Cohort LMS animated walkthrough" width="88%"></a>
+  <br><sub>Feature walkthrough. Click for the MP4.</sub>
+</p>
+
+### Screenshots
+
+<table>
+<tr><td width="50%"><a href="docs/assets/01-admin-dashboard.png"><img src="docs/assets/01-admin-dashboard.png" alt="Admin dashboard"></a><br><b>Admin dashboard</b><br><sub>Organization-wide view: users, courses, cohorts, attendance and feedback.</sub></td><td width="50%"><a href="docs/assets/02-admin-cohorts.png"><img src="docs/assets/02-admin-cohorts.png" alt="Cohorts"></a><br><b>Cohorts</b><br><sub>A cohort is a course plus dates, a mentor and learners.</sub></td></tr>
+<tr><td width="50%"><a href="docs/assets/03-admin-courses.png"><img src="docs/assets/03-admin-courses.png" alt="Courses"></a><br><b>Courses</b><br><sub>Courses with enrollments and completion.</sub></td><td width="50%"><a href="docs/assets/04-admin-learners.png"><img src="docs/assets/04-admin-learners.png" alt="Learners"></a><br><b>Learners</b><br><sub>Progress, status and enrollment per learner.</sub></td></tr>
+<tr><td width="50%"><a href="docs/assets/05-mentor-dashboard.png"><img src="docs/assets/05-mentor-dashboard.png" alt="Mentor dashboard"></a><br><b>Mentor dashboard</b><br><sub>Cohort performance, attendance and learner health.</sub></td><td width="50%"><a href="docs/assets/06-mentor-sessions.png"><img src="docs/assets/06-mentor-sessions.png" alt="Live sessions"></a><br><b>Live sessions</b><br><sub>A calendar of sessions with reminders and attendance.</sub></td></tr>
+<tr><td width="50%"><a href="docs/assets/07-mentor-assignments.png"><img src="docs/assets/07-mentor-assignments.png" alt="Assignments"></a><br><b>Assignments</b><br><sub>Create, collect and grade submissions.</sub></td><td width="50%"><a href="docs/assets/08-learner-dashboard.png"><img src="docs/assets/08-learner-dashboard.png" alt="Learner dashboard"></a><br><b>Learner dashboard</b><br><sub>Progress, the next live session and pending tasks.</sub></td></tr>
+<tr><td width="50%"><a href="docs/assets/09-learner-courses.png"><img src="docs/assets/09-learner-courses.png" alt="My courses"></a><br><b>My courses</b><br><sub>Progress through each enrolled course.</sub></td><td width="50%"><a href="docs/assets/10-learner-assignments.png"><img src="docs/assets/10-learner-assignments.png" alt="My assignments"></a><br><b>My assignments</b><br><sub>Pending, submitted, graded and overdue at a glance.</sub></td></tr>
+</table>
+
+### How it works
+
+Everything revolves around the cohort: an admin sets up a course and a batch, a mentor runs the live sessions and grades work, and learners follow the plan while attendance and progress feed back into the dashboards.
+
+```mermaid
+flowchart LR
+  A[Admin<br/>creates course + modules] --> B[Cohort<br/>course, dates, mentor, learners]
+  B --> C[Mentor schedules live sessions<br/>Meet / Zoom / Zoho]
+  C --> D[Reminders + attendance sync]
+  B --> E[Assignments + assessments]
+  E --> F[Mentor grades submissions]
+  D --> G[Progress + analytics]
+  F --> G
+  G --> H[Learner dashboard<br/>certificates + referrals]
+  H -- questions --> I[AI assistant<br/>escalates to mentor]
+  I --> C
+```
+
+<sub>All media above was captured from a local run against seeded dummy data (fake names, `example.com` addresses). Live-session providers (Google Meet, Zoom, Zoho), the AI assistant, email and payments need external accounts, so they are not connected in these captures; the screens show the app with its seeded demo organization.</sub>
+
 ## Table of contents
 
+- [See it in action](#see-it-in-action)
 - [Why Cohort LMS](#why-cohort-lms)
 - [Features by role](#features-by-role)
 - [Architecture](#architecture)
