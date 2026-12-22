@@ -162,6 +162,8 @@ flowchart LR
 
 ## Quick start (local)
 
+New to this? Follow the [step-by-step guide](docs/STEP_BY_STEP.md). It starts from an empty computer.
+
 Needs Node.js 20+ and PostgreSQL 15+.
 
 ```bash
