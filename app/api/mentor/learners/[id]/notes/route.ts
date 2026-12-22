@@ -3,6 +3,7 @@ import prisma from '@/app/lib/prisma'
 import {
   withApiHandler,
   requireRole,
+  canAccessCohort,
   successResponse,
   errorResponse,
   forbiddenResponse,
@@ -75,14 +76,14 @@ export async function POST(
     // Verify cohort belongs to mentor
     const cohort = await prisma.cohort.findUnique({
       where: { id: cohortId },
-      select: { id: true, mentorId: true },
+      select: { id: true, mentorId: true, organizationId: true },
     })
 
     if (!cohort) {
       return errorResponse('Cohort not found', 404)
     }
 
-    if (cohort.mentorId !== session.user.id && session.user.role !== 'admin') {
+    if (!canAccessCohort(session.user, cohort)) {
       return forbiddenResponse('You are not assigned to this cohort')
     }
 

@@ -55,11 +55,13 @@ Make the modules progressive, building upon each other. Start with fundamentals 
             content: prompt,
           },
         ],
-        temperature: 0.7,
-        max_tokens: 2000,
+        // Current models think before they answer, and thinking counts towards this limit
+        max_tokens: 8000,
       })
 
-      const content = completion.content[0].type === 'text' ? completion.content[0].text : ''
+      const content = completion.content
+        .map((block) => (block.type === 'text' ? block.text : ''))
+        .join('')
 
       if (!content) {
         return errorResponse('Failed to generate modules - no response from AI')

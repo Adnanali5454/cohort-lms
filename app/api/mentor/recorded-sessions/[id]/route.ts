@@ -22,10 +22,12 @@ export async function PATCH(
 
     const recording = await prisma.recordedSession.findUnique({
       where: { id },
-      select: { uploadedById: true, cohort: { select: { mentorId: true } } },
+      select: { uploadedById: true, cohort: { select: { organizationId: true } } },
     })
 
-    if (!recording) return notFoundResponse('Recorded session')
+    if (!recording || recording.cohort.organizationId !== session.user.organizationId) {
+      return notFoundResponse('Recorded session')
+    }
 
     // Mentors can only edit their own recordings
     if (
@@ -70,10 +72,12 @@ export async function DELETE(
 
     const recording = await prisma.recordedSession.findUnique({
       where: { id },
-      select: { uploadedById: true },
+      select: { uploadedById: true, cohort: { select: { organizationId: true } } },
     })
 
-    if (!recording) return notFoundResponse('Recorded session')
+    if (!recording || recording.cohort.organizationId !== session.user.organizationId) {
+      return notFoundResponse('Recorded session')
+    }
 
     if (
       session.user.role === 'mentor' &&

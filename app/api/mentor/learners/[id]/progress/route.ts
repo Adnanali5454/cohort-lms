@@ -6,7 +6,6 @@ import {
   requireRole,
   successResponse,
   notFoundResponse,
-  forbiddenResponse,
 } from '@/app/lib/api-utils'
 
 export async function GET(
@@ -19,18 +18,17 @@ export async function GET(
     const { searchParams } = new URL(request.url)
     const cohortId = searchParams.get('cohortId')
 
-    // Get mentor's cohorts
-    const mentorCohorts = await prisma.cohort.findMany({
-      where: { mentorId: session.user.id },
-      select: { id: true },
-    })
-    const cohortIds = mentorCohorts.map((c) => c.id)
+    // Mentors see their own cohorts, admins the cohorts of their organization
+    const reachable =
+      session.user.role === 'admin'
+        ? { organizationId: session.user.organizationId! }
+        : { mentorId: session.user.id }
 
-    // Get learner's enrollments in mentor's cohorts
     const enrollments = await prisma.cohortLearner.findMany({
       where: {
         learnerId,
-        cohortId: cohortId ? cohortId : { in: cohortIds },
+        ...(cohortId && { cohortId }),
+        cohort: reachable,
       },
       include: {
         cohort: {
@@ -53,14 +51,6 @@ export async function GET(
 
     if (enrollments.length === 0) {
       return notFoundResponse('Learner enrollment in your cohorts')
-    }
-
-    // Verify mentor has access (at least one enrollment in mentor's cohorts)
-    const hasAccess =
-      session.user.role === 'admin' ||
-      enrollments.some((e) => cohortIds.includes(e.cohortId))
-    if (!hasAccess) {
-      return forbiddenResponse('You do not have access to this learner')
     }
 
     // Get detailed progress for each enrollment

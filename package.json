@@ -14,13 +14,14 @@
     "db:studio": "prisma studio",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit"
   },
   "prisma": {
     "seed": "npx tsx prisma/seed.ts"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.78.0",
+    "@anthropic-ai/sdk": "^1.24.0",
     "@auth/prisma-adapter": "^2.11.1",
     "@aws-sdk/client-s3": "^3.978.0",
     "@aws-sdk/s3-request-presigner": "^3.978.0",
@@ -30,28 +31,30 @@
     "@prisma/adapter-pg": "^7.3.0",
     "@prisma/client": "^7.3.0",
     "bcryptjs": "^3.0.3",
+    "clsx": "^2.1.1",
     "date-fns": "^4.1.0",
     "framer-motion": "^12.35.2",
-    "googleapis": "^171.4.0",
+    "googleapis": "^191.0.0",
     "lucide-react": "^0.563.0",
-    "next": "16.1.5",
-    "next-auth": "^5.0.0-beta.30",
+    "next": "^16.5.3",
+    "next-auth": "5.0.0-beta.32",
     "openai": "^6.17.0",
     "pg": "^8.17.2",
     "prisma": "^7.3.0",
     "react": "19.2.3",
     "react-day-picker": "^9.14.0",
     "react-dom": "19.2.3",
+    "read-excel-file": "^9.3.32",
     "recharts": "^3.8.0",
     "resend": "^6.9.1",
     "swagger-jsdoc": "^6.2.8",
     "tailwind-merge": "^3.5.0",
-    "xlsx": "^0.18.5"
+    "write-excel-file": "^4.1.21"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@types/bcryptjs": "^2.4.6",
-    "@types/node": "^20",
+    "@types/node": "^22",
     "@types/pg": "^8.16.0",
     "@types/react": "^19",
     "@types/react-dom": "^19",
@@ -59,10 +62,16 @@
     "@vitejs/plugin-react": "^6.0.1",
     "dotenv": "^17.2.3",
     "eslint": "^9",
-    "eslint-config-next": "16.1.5",
+    "eslint-config-next": "^16.5.3",
     "tailwindcss": "^4",
     "tsx": "^4.21.0",
     "typescript": "5.9.3",
-    "vitest": "^4.1.1"
-  }
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "effect": "^3.22.6",
+    "mysql2": "^3.27.0",
+    "glob": "^15.0.9"
+  },
+  "license": "MIT"
 }

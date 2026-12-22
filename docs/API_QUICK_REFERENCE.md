@@ -464,10 +464,10 @@ curl http://localhost:3000/api/users/me \
 
 ## 📚 Additional Resources
 
-- **Full README**: [README.md](./README.md)
+- **Full README**: [README.md](../README.md)
 - **Detailed API Docs**: [SWAGGER_API_DOCS.md](./SWAGGER_API_DOCS.md)
-- **Database Schema**: [prisma/schema.prisma](./prisma/schema.prisma)
-- **OpenAPI Spec**: [app/lib/swagger.ts](./app/lib/swagger.ts)
+- **Database Schema**: [prisma/schema.prisma](../prisma/schema.prisma)
+- **OpenAPI Spec**: [app/lib/swagger.ts](../app/lib/swagger.ts)
 
 ---
 

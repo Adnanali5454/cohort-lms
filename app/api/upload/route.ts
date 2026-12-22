@@ -210,14 +210,19 @@ export async function GET(request: Request) {
 
     const file = await prisma.fileUpload.findUnique({
       where: { id: fileId },
+      include: { uploader: { select: { organizationId: true } } },
     })
 
     if (!file) {
       return NextResponse.json({ error: 'File not found' }, { status: 404 })
     }
 
-    // Only allow access to own files or admin
-    if (file.uploaderId !== session.user.id && session.user.role !== 'admin') {
+    // Own files, or an admin of the uploader's organization
+    const isOrgAdmin =
+      session.user.role === 'admin' &&
+      !!file.uploader.organizationId &&
+      file.uploader.organizationId === session.user.organizationId
+    if (file.uploaderId !== session.user.id && !isOrgAdmin) {
       return NextResponse.json({ error: 'Access denied' }, { status: 403 })
     }
 

@@ -3,6 +3,7 @@ import prisma from '@/app/lib/prisma'
 import {
   withApiHandler,
   requireRole,
+  canAccessCohort,
   successResponse,
   notFoundResponse,
   forbiddenResponse,
@@ -86,7 +87,7 @@ export async function GET(
     }
 
     // Verify mentor has access to this cohort
-    if (cohort.mentorId !== session.user.id && session.user.role !== 'admin') {
+    if (!canAccessCohort(session.user, cohort)) {
       return forbiddenResponse('You are not assigned to this cohort')
     }
 
