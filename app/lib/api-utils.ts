@@ -81,6 +81,19 @@ export async function requireOrganization() {
   return session
 }
 
+/**
+ * Mentors reach the cohorts they teach. Admins reach every cohort of their own
+ * organization, and never one of another organization.
+ */
+export function canAccessCohort(
+  user: { id: string; role: string; organizationId?: string | null },
+  cohort: { mentorId: string | null; organizationId: string } | null | undefined
+): boolean {
+  if (!cohort) return false
+  if (user.role === 'admin') return cohort.organizationId === user.organizationId
+  return cohort.mentorId === user.id
+}
+
 // API route wrapper with error handling
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function withApiHandler(

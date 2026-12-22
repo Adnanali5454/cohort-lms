@@ -10,10 +10,10 @@
  * picked up immediately.
  */
 
-import * as XLSX from 'xlsx'
 import { requireRole } from '@/app/lib/api-utils'
+import { xlsxResponse } from '@/app/lib/xlsx-file'
 import {
-  BULK_COLUMNS,
+  type BulkColumn,
   TEMPLATE_EXAMPLE_ROWS,
   TEMPLATE_NOTES,
 } from '@/app/lib/session-bulk-template'
@@ -22,43 +22,33 @@ export async function GET() {
   // Role check — same as POST /api/sessions
   await requireRole(['admin', 'mentor', 'super_admin'])
 
-  const workbook = XLSX.utils.book_new()
+  // Column widths keep the template readable when first opened.
+  const widths: Record<BulkColumn, number> = {
+    Title: 36,
+    Description: 50,
+    ScheduledAt: 20,
+    Duration: 10,
+    CohortIds: 40,
+    MeetingProvider: 16,
+    MeetingLink: 50,
+    SendScheduleEmail: 18,
+    SendReminder: 14,
+  }
 
-  // Sheet 1: Sessions form (header + example rows)
-  const sessionsSheet = XLSX.utils.json_to_sheet(TEMPLATE_EXAMPLE_ROWS, {
-    header: [...BULK_COLUMNS],
-  })
-  // Reasonable column widths so the template is readable when first opened.
-  sessionsSheet['!cols'] = [
-    { wch: 36 }, // Title
-    { wch: 50 }, // Description
-    { wch: 20 }, // ScheduledAt
-    { wch: 10 }, // Duration
-    { wch: 40 }, // CohortIds
-    { wch: 16 }, // MeetingProvider
-    { wch: 50 }, // MeetingLink
-    { wch: 18 }, // SendScheduleEmail
-    { wch: 14 }, // SendReminder
-  ]
-  XLSX.utils.book_append_sheet(workbook, sessionsSheet, 'Sessions')
-
-  // Sheet 2: Column notes
-  const notesSheet = XLSX.utils.json_to_sheet(TEMPLATE_NOTES, {
-    header: ['Column', 'Required', 'Notes'],
-  })
-  notesSheet['!cols'] = [{ wch: 20 }, { wch: 30 }, { wch: 90 }]
-  XLSX.utils.book_append_sheet(workbook, notesSheet, 'Notes')
-
-  const buffer: Buffer = XLSX.write(workbook, { type: 'buffer', bookType: 'xlsx' })
-
-  return new Response(new Uint8Array(buffer), {
-    status: 200,
-    headers: {
-      'content-type':
-        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-      'content-disposition':
-        'attachment; filename="cohort-lms-sessions-template.xlsx"',
-      'cache-control': 'no-store',
+  return xlsxResponse('cohort-lms-sessions-template.xlsx', [
+    {
+      name: 'Sessions', // header + example rows
+      columns: Object.entries(widths).map(([header, width]) => ({ header, width })),
+      rows: TEMPLATE_EXAMPLE_ROWS,
     },
-  })
+    {
+      name: 'Notes', // what each column means
+      columns: [
+        { header: 'Column', width: 20 },
+        { header: 'Required', width: 30 },
+        { header: 'Notes', width: 90 },
+      ],
+      rows: TEMPLATE_NOTES,
+    },
+  ])
 }

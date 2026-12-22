@@ -66,6 +66,9 @@ export function verifyPaymentSignature({
   paymentId: string
   signature: string
 }): boolean {
+  // An empty secret would let anyone compute a valid signature
+  if (!RAZORPAY_KEY_SECRET) return false
+
   const expectedSignature = crypto
     .createHmac('sha256', RAZORPAY_KEY_SECRET)
     .update(`${orderId}|${paymentId}`)

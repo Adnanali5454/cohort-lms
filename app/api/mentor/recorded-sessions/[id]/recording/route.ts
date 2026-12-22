@@ -36,10 +36,12 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
 
     const recording = await prisma.recordedSession.findUnique({
       where: { id },
-      select: { uploadedById: true, cohort: { select: { mentorId: true } } },
+      select: { uploadedById: true, cohort: { select: { organizationId: true } } },
     })
 
-    if (!recording) return notFoundResponse('Recorded session')
+    if (!recording || recording.cohort.organizationId !== session.user.organizationId) {
+      return notFoundResponse('Recorded session')
+    }
 
     if (
       session.user.role === 'mentor' &&
@@ -115,10 +117,12 @@ export async function PATCH(request: NextRequest, { params }: RouteParams) {
 
     const recording = await prisma.recordedSession.findUnique({
       where: { id },
-      select: { uploadedById: true },
+      select: { uploadedById: true, cohort: { select: { organizationId: true } } },
     })
 
-    if (!recording) return notFoundResponse('Recorded session')
+    if (!recording || recording.cohort.organizationId !== session.user.organizationId) {
+      return notFoundResponse('Recorded session')
+    }
 
     if (
       session.user.role === 'mentor' &&
@@ -146,10 +150,12 @@ export async function DELETE(request: NextRequest, { params }: RouteParams) {
 
     const recording = await prisma.recordedSession.findUnique({
       where: { id },
-      select: { uploadedById: true, videoUrl: true },
+      select: { uploadedById: true, videoUrl: true, cohort: { select: { organizationId: true } } },
     })
 
-    if (!recording) return notFoundResponse('Recorded session')
+    if (!recording || recording.cohort.organizationId !== session.user.organizationId) {
+      return notFoundResponse('Recorded session')
+    }
 
     if (
       session.user.role === 'mentor' &&

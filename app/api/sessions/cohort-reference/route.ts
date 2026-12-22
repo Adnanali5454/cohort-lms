@@ -14,18 +14,9 @@
  * plus the ID column which is the whole point of this download.
  */
 
-import * as XLSX from 'xlsx'
 import prisma from '@/app/lib/prisma'
 import { requireRole } from '@/app/lib/api-utils'
-
-interface CohortRow {
-  'Cohort ID': string
-  'Cohort Name': string
-  Course: string
-  Mentor: string
-  Status: string
-  'Enrolled Learners': number
-}
+import { xlsxResponse } from '@/app/lib/xlsx-file'
 
 export async function GET() {
   const session = await requireRole(['admin', 'mentor', 'super_admin'])
@@ -52,7 +43,7 @@ export async function GET() {
     orderBy: [{ status: 'asc' }, { name: 'asc' }],
   })
 
-  const rows: CohortRow[] = cohorts.map((c) => ({
+  const rows = cohorts.map((c) => ({
     'Cohort ID': c.id,
     'Cohort Name': c.name,
     Course: c.course?.title ?? '',
@@ -61,30 +52,18 @@ export async function GET() {
     'Enrolled Learners': c._count.learners,
   }))
 
-  const workbook = XLSX.utils.book_new()
-  const sheet = XLSX.utils.json_to_sheet(rows, {
-    header: ['Cohort ID', 'Cohort Name', 'Course', 'Mentor', 'Status', 'Enrolled Learners'],
-  })
-  sheet['!cols'] = [
-    { wch: 30 }, // Cohort ID
-    { wch: 36 }, // Cohort Name
-    { wch: 36 }, // Course
-    { wch: 24 }, // Mentor
-    { wch: 12 }, // Status
-    { wch: 18 }, // Enrolled Learners
-  ]
-  XLSX.utils.book_append_sheet(workbook, sheet, 'Cohorts')
-
-  const buffer: Buffer = XLSX.write(workbook, { type: 'buffer', bookType: 'xlsx' })
-
-  return new Response(new Uint8Array(buffer), {
-    status: 200,
-    headers: {
-      'content-type':
-        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-      'content-disposition':
-        'attachment; filename="cohort-lms-cohorts.xlsx"',
-      'cache-control': 'no-store',
+  return xlsxResponse('cohort-lms-cohorts.xlsx', [
+    {
+      name: 'Cohorts',
+      columns: [
+        { header: 'Cohort ID', width: 30 },
+        { header: 'Cohort Name', width: 36 },
+        { header: 'Course', width: 36 },
+        { header: 'Mentor', width: 24 },
+        { header: 'Status', width: 12 },
+        { header: 'Enrolled Learners', width: 18 },
+      ],
+      rows,
     },
-  })
+  ])
 }

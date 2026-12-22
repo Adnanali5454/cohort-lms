@@ -46,10 +46,12 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
 
     const recording = await prisma.recordedSession.findUnique({
       where: { id },
-      select: { uploadedById: true },
+      select: { uploadedById: true, cohort: { select: { organizationId: true } } },
     })
 
-    if (!recording) return notFoundResponse('Recorded session')
+    if (!recording || recording.cohort.organizationId !== session.user.organizationId) {
+      return notFoundResponse('Recorded session')
+    }
 
     if (
       session.user.role === 'mentor' &&

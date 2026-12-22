@@ -14,10 +14,11 @@
 
 import { useRef, useState } from "react";
 import { X, Download, Upload, FileSpreadsheet, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
-import * as XLSX from "xlsx";
+import { readSheet } from "read-excel-file/browser";
 import {
   BULK_COLUMNS,
   BULK_ROW_LIMIT,
+  rowsFromSheet,
   validateRows,
   type RawBulkRow,
   type BulkRowError,
@@ -111,21 +112,7 @@ export function BulkSessionModal({ isOpen, onClose, onImported }: BulkSessionMod
 
     setPhase({ kind: "validating" });
     try {
-      const buffer = await file.arrayBuffer();
-      // cellDates: true makes Excel date-typed cells parse into Date objects
-      // instead of serial numbers — matches what the validator expects.
-      const wb = XLSX.read(buffer, { type: "array", cellDates: true });
-      const firstSheetName = wb.SheetNames[0];
-      const sheet = wb.Sheets[firstSheetName];
-      if (!sheet) {
-        setPhase({
-          kind: "validation-errors",
-          errors: [{ row: 0, message: "The uploaded file has no sheets." }],
-        });
-        return;
-      }
-      // defval keeps empty cells as "" so column keys are stable across rows.
-      const rawRows = XLSX.utils.sheet_to_json<RawBulkRow>(sheet, { defval: "" });
+      const rawRows = rowsFromSheet(await readSheet(file));
 
       // Client-side validation (server will re-validate authoritatively).
       const result = validateRows(rawRows);

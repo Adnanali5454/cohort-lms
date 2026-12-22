@@ -13,13 +13,14 @@ import Anthropic from '@anthropic-ai/sdk'
  *
  * Optional env:
  *   OPENAI_MODEL_NAME     — defaults to 'gpt-4o-mini'
- *   AI_MODEL_NAME         — Anthropic model for course gen, defaults to 'claude-3-7-sonnet-20250219'
+ *   AI_MODEL_NAME         — Anthropic model for course gen, defaults to 'claude-sonnet-5-6'
  *   SUPPORT_EMAIL         — defaults to 'support@example.com'
  *   SUPPORT_WHATSAPP      — defaults to '' (omitted from prompt when empty)
  */
 
 export const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
+  // The client refuses to start without a key, which would break `next build`.
+  apiKey: process.env.OPENAI_API_KEY || 'not-configured',
 })
 
 export const anthropic = new Anthropic({
@@ -27,7 +28,7 @@ export const anthropic = new Anthropic({
 })
 
 // Anthropic model (used by admin/courses/generate-modules)
-export const DEFAULT_MODEL = process.env.AI_MODEL_NAME || 'claude-3-7-sonnet-20250219'
+export const DEFAULT_MODEL = process.env.AI_MODEL_NAME || 'claude-sonnet-5-6'
 
 // OpenAI model used by the learner bot
 export const OPENAI_MODEL = process.env.OPENAI_MODEL_NAME || 'gpt-4o-mini'

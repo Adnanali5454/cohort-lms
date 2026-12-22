@@ -55,7 +55,6 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
   // Trust the host header from reverse proxy (Caddy/Nginx)
   // Required for auth() to correctly detect HTTPS and read __Secure- prefixed cookies
   trustHost: true,
-  // @ts-expect-error - Adapter type mismatch between next-auth and @auth/prisma-adapter versions
   adapter: PrismaAdapter(prisma),
   session: {
     strategy: 'jwt',

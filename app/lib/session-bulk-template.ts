@@ -85,13 +85,10 @@ function normalizeProvider(value: unknown): MeetingProvider | null {
 
 /**
  * Parse a cell value into an ISO-8601 UTC string. Accepts:
- *   • Date object (xlsx with cellDates:true gives us these for date-typed cells)
+ *   • Date object (date-typed cells, already in local time, see rowsFromSheet)
  *   • "YYYY-MM-DDTHH:mm[:ss]" — interpreted in user's local timezone (matches
  *     how the single-create modal's <input type="datetime-local"> behaves)
  *   • "YYYY-MM-DD HH:mm[:ss]" — same as above, with space separator
- *
- * Excel serial-number dates are converted by xlsx when cellDates:true is set,
- * so we don't need to handle the numeric form here.
  */
 function parseScheduledAt(value: unknown): string | null {
   if (value === undefined || value === null || value === '') return null
@@ -120,6 +117,37 @@ function parseInteger(value: unknown): number | null {
   const n = typeof value === 'number' ? value : parseInt(String(value).trim(), 10)
   if (!Number.isFinite(n) || !Number.isInteger(n)) return null
   return n
+}
+
+// ── Reading the sheet ───────────────────────────────────────────────────────
+
+/**
+ * Turn the rows of a sheet (first row = column names) into raw rows. Blank rows
+ * are skipped. Excel has no time zones: the reader returns date cells as if they
+ * were UTC, so they are moved to the user's own time zone, the same reading that
+ * text dates get in parseScheduledAt().
+ */
+export function rowsFromSheet(data: unknown[][]): RawBulkRow[] {
+  const [header = [], ...rows] = data
+  return rows
+    .filter((row) => row.some((cell) => cell !== null && cell !== ''))
+    .map((row) =>
+      Object.fromEntries(
+        header.map((name, i) => {
+          const cell = row[i] ?? ''
+          return [String(name ?? '').trim(), cell instanceof Date ? utcFieldsAsLocal(cell) : cell]
+        })
+      )
+    )
+}
+
+function utcFieldsAsLocal(d: Date): Date {
+  // Rounded to the second: Excel stores times as fractions of a day
+  const r = new Date(Math.round(d.getTime() / 1000) * 1000)
+  return new Date(
+    r.getUTCFullYear(), r.getUTCMonth(), r.getUTCDate(),
+    r.getUTCHours(), r.getUTCMinutes(), r.getUTCSeconds()
+  )
 }
 
 // ── Row validation ──────────────────────────────────────────────────────────

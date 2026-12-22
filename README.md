@@ -8,7 +8,7 @@
   <img alt="Prisma 7" src="https://img.shields.io/badge/Prisma-7-2D3748?logo=prisma">
   <img alt="Auth.js v5" src="https://img.shields.io/badge/Auth.js-v5-7c3aed">
   <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white">
-  <img alt="Tests" src="https://img.shields.io/badge/tests-281%20passing-22c55e">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-290%20passing-22c55e">
   <img alt="OpenAPI" src="https://img.shields.io/badge/API-OpenAPI%203%20%2B%20Swagger-85EA2D?logo=swagger&logoColor=black">
 </p>
 
@@ -158,7 +158,7 @@ flowchart LR
 | Email | Resend for transactional mail, Mailchimp for community mail |
 | Payments | Razorpay |
 | Docs | OpenAPI 3 spec with Swagger UI at `/api-docs` |
-| Tests | Vitest (281 tests across API routes and libraries) |
+| Tests | Vitest (290 tests across API routes and libraries) |
 
 ## Quick start (local)
 
@@ -274,7 +274,7 @@ Use `prisma migrate deploy` (via `npm run db:migrate` in development) for produc
 ## Testing
 
 ```bash
-npm test                 # Vitest: 281 tests, no database needed (Prisma and Auth.js are mocked)
+npm test                 # Vitest: 290 tests, no database needed (Prisma and Auth.js are mocked)
 npx tsc --noEmit         # strict type check
 npm run test:coverage
 ```
